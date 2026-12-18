@@ -251,6 +251,30 @@ table_cond_formatting_rules:
         warn:
             - eq: 1.80
             - gt: 1.80
+    recall_snv: # som.py SNV recall (sompy_snv_plot table); replaces the module's built-in rules
+        pass:
+            - gt: 0.98
+            - eq: 0.98
+        warn:
+            - lt: 0.98
+        fail:
+            - lt: 0.90
+    recall_indel: # som.py indel recall (sompy_indel_plot table); replaces the module's built-in rules
+        pass:
+            - gt: 0.98
+            - eq: 0.98
+        warn:
+            - lt: 0.98
+        fail:
+            - lt: 0.90
+    recall_combined: # som.py combined (SNVs + indels) recall (sompy_combined_plot table); replaces the module's built-in rules
+        pass:
+            - gt: 0.98
+            - eq: 0.98
+        warn:
+            - lt: 0.98
+        fail:
+            - lt: 0.90
 
 custom_data:
     custom_coverage:
