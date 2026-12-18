@@ -36,6 +36,9 @@ subtitle: CGP           # Grey text below title
 output_fn_name: multiqc_report.html
 data_dir_name: multiqc_data
 
+# Assay codes
+assay_code: -10083|-10084|-10085|-10086
+
 # Prepend sample names with their directory. Useful if analysing the
 # sample samples with different parameters.
 prepend_dirs: False
@@ -251,6 +254,30 @@ table_cond_formatting_rules:
         warn:
             - eq: 1.80
             - gt: 1.80
+    recall_snv: # som.py SNV recall (sompy_snv_plot table); replaces the module's built-in rules
+        pass:
+            - gt: 0.98
+            - eq: 0.98
+        warn:
+            - lt: 0.98
+        fail:
+            - lt: 0.90
+    recall_indel: # som.py indel recall (sompy_indel_plot table); replaces the module's built-in rules
+        pass:
+            - gt: 0.98
+            - eq: 0.98
+        warn:
+            - lt: 0.98
+        fail:
+            - lt: 0.90
+    recall_combined: # som.py combined (SNVs + indels) recall (sompy_combined_plot table); replaces the module's built-in rules
+        pass:
+            - gt: 0.98
+            - eq: 0.98
+        warn:
+            - lt: 0.98
+        fail:
+            - lt: 0.90
 
 custom_data:
     custom_coverage:
@@ -319,7 +346,10 @@ custom_data:
 
 sp:
     fastqc/data:
-        - fn: '*CGP*.stats-fastqc.txt'
+        - fn: '*10083*.stats-fastqc.txt'
+        - fn: '*10084*.stats-fastqc.txt'
+        - fn: '*10085*.stats-fastqc.txt'
+        - fn: '*10086*.stats-fastqc.txt'
     picard/alignment_metrics:
         fn: '*.alignment_summary_metrics'
         shared: true
